@@ -1,5 +1,5 @@
 ---
-import { translator, type Language } from "../../i18n";
+import { translator, homePath, type Language } from "../../i18n";
 import { welcomeConfig } from "../../config";
 import { optimizedImageUrl } from "../../lib/images";
 import Waves from "./Waves.vue";
@@ -40,6 +40,12 @@ const heroImage = await optimizedImageUrl(welcomeConfig.bgImage, 1920);
       </span>
     </Heading>
     <p>{subtitle || welcomeConfig.subTitle}</p>
+    {compact && (
+      <a href={homePath(lang)} class="hero-explore hero-home">
+        <span class="icon-[lucide--house]" aria-hidden="true"></span>
+        {t("nav.home")}
+      </a>
+    )}
     {!compact && (
       <a href="#main-content" class="hero-explore">
         {t("hero.explore")}{" "}
@@ -189,6 +195,10 @@ const heroImage = await optimizedImageUrl(welcomeConfig.bgImage, 1920);
     font-size: 11px;
     letter-spacing: 0.05em;
     backdrop-filter: blur(5px);
+  }
+  .hero-explore:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
   }
   .hero-explore:hover {
     background: #ffffff30;

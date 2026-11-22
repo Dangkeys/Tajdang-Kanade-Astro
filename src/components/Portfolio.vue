@@ -987,21 +987,6 @@ onMounted(() => readUrl());
   line-height: 1.8;
   color: var(--accent);
 }
-.category-skills {
-  padding: 18px;
-  margin-bottom: 18px;
-}
-.skill-heading {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  align-items: baseline;
-  margin-bottom: 14px;
-}
-.skill-heading h3 {
-  margin: 0;
-  font-size: 14px;
-}
 .skill-heading > span {
   font-size: 12px;
 }
@@ -1109,12 +1094,14 @@ onMounted(() => readUrl());
 <style scoped>
 .category-skills {
   padding: 0;
+  margin-bottom: 18px;
 }
 .skill-heading {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 16px 18px;
+  min-height: 48px;
+  padding: 10px 16px;
   margin: 0;
   cursor: pointer;
   list-style: none;
